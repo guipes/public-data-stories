@@ -6,7 +6,7 @@ A 6-page LinkedIn carousel (1080x1350) built from public U.S. Energy Information
 - Pages as images: [output/pages/](output/pages/)
 - Post text and sources: [linkedin_post.md](linkedin_post.md)
 
-![Page 1: Where demand grew most, prices rose less](output/pages/page_1.png)
+![Page 1: Where electricity demand grew most, prices rose less](output/pages/page_1.png)
 
 ## Rebuild
 
