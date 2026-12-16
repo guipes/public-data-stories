@@ -5,13 +5,13 @@ Every story keeps its data, code and outputs together, with sources, method and 
 
 | Story | Data | Format | Where |
 |---|---|---|---|
-| Electricity demand, data centers and prices | U.S. EIA (Electric Power Monthly, Electricity Data Browser), DOE / LBNL | 7-page PDF carousel | [energy-data-centers/](energy-data-centers/) |
+| Electricity demand, data centers and prices | U.S. EIA (Electric Power Monthly, Electricity Data Browser), DOE / LBNL | 6-page PDF carousel | [energy-data-centers/](energy-data-centers/) |
 | Business AI adoption by state | U.S. Census Bureau, Business Trends and Outlook Survey (BTOS) | Animated hex map (GIF / MP4) | [guipes/us-ai-adoption-by-state](https://github.com/guipes/us-ai-adoption-by-state) |
 
 ## Electricity demand, data centers and prices
 
-U.S. commercial electricity sales grew 10.5% from 2019 to 2025, and ten states account for 91% of the increase.
-EIA attributes Virginia's +60% largely to data centers.
+Are data centers making electricity more expensive? The carousel tests that common belief in four steps with
+public EIA and DOE / LBNL data, and gives the verdict, with its limits, on the last page.
 
 ![Page 1 of the carousel](energy-data-centers/output/pages/page_1.png)
 
