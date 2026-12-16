@@ -172,9 +172,9 @@ fig.canvas.draw()
 text(ax, L, 78, "U.S. ELECTRICITY, 2019-2025", 17, GREEN, "bold")
 text(ax, W - L, 78, f"1/{N_PAGES}", 17, LIGHT, "bold", ha="right")
 y = 228
-for parts in [[("Where demand", INK)], [("grew most, prices", INK)], [("rose less", GREEN)]]:
-    rich(ax, fig, L, y, parts, 70)
-    y += 86
+for parts in [[("Where electricity", INK)], [("demand grew most,", INK)], [("prices ", INK), ("rose less", GREEN)]]:
+    rich(ax, fig, L, y, parts, 66)
+    y += 82
 text(ax, L, y + 4, "In all 10 states that added the most commercial electricity\n"
      "sales, price changes were below the U.S. benchmark.",
      23, "#3a3a3c", va="top", linespacing=1.4)
