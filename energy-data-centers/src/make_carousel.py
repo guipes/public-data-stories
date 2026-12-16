@@ -117,7 +117,7 @@ def rich(ax, fig, x, y, parts, size, weight="bold"):
     return x
 
 
-def page(n, title_lines, sentence, source, kicker="ELECTRICITY & DATA CENTERS"):
+def page(n, title_lines, sentence, source, kicker="ELECTRICITY & DATA CENTERS", title_size=46):
     """Blank page with kicker, title, one sentence, source and credit. Returns fig, ax (pixel coords)."""
     fig = plt.figure(figsize=(W / DPI, H / DPI), dpi=DPI, facecolor=BG)
     ax = fig.add_axes([0, 0, 1, 1])
@@ -129,7 +129,7 @@ def page(n, title_lines, sentence, source, kicker="ELECTRICITY & DATA CENTERS"):
     text(ax, W - L, 78, f"{n}/{N_PAGES}", 17, LIGHT, "bold", ha="right")
     y = 150
     for parts in title_lines:
-        rich(ax, fig, L, y, parts, 46)
+        rich(ax, fig, L, y, parts, title_size)
         y += 58
     text(ax, L, y - 14, sentence, 21, "#3a3a3c", va="top", linespacing=1.35)
     ax.add_patch(Rectangle((L, 1178), W - 2 * L, 1.5, color=GRID, lw=0))
@@ -175,8 +175,8 @@ y = 228
 for parts in [[("Where demand", INK)], [("grew most, prices", INK)], [("rose less", GREEN)]]:
     rich(ax, fig, L, y, parts, 70)
     y += 86
-text(ax, L, y + 4, "All 10 states that added the most commercial electricity\n"
-     "sales saw smaller average price increases than the U.S.",
+text(ax, L, y + 4, "In all 10 states that added the most commercial electricity\n"
+     "sales, price changes were below the U.S. benchmark.",
      23, "#3a3a3c", va="top", linespacing=1.4)
 yb = 760
 text(ax, L, yb, "VIRGINIA, WHERE EIA TIES THE GROWTH LARGELY TO DATA CENTERS", 16, GREEN, "bold")
@@ -368,14 +368,15 @@ pages.append(fig)
 print(f"Virginia 2019->2025: sales {VA_S:+.1f}%, commercial price {VA_P:+.1f}%")
 fig, ax = page(
     6,
-    [[("The 10 biggest gainers all", INK)],
-     [("rose ", INK), ("less", GREEN), (" than the U.S.", INK)]],
+    [[("Price changes in all 10 states", INK)],
+     [("were ", INK), ("below", GREEN), (" the U.S. benchmark", INK)]],
     "Change in average commercial price, 2019 to 2025, for the 10 states\n"
     "that added the most commercial electricity sales (in TWh).",
     "Source: U.S. EIA, Electricity Data Browser, commercial sales and average retail price, 2019 and\n"
     "2025. Prices are nominal averages (revenue / sales). Utilities classify large customers as\n"
     "commercial or industrial differently. Links to the data in the first comment.",
     kicker="THE TEN STATES",
+    title_size=42,
 )
 g = top.head(10)
 a = inset(fig, L + 210, 420, W - 2 * L - 300, 600)
