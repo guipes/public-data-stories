@@ -1,12 +1,12 @@
 # Commercial electricity demand, data centers and prices (U.S., 2016-2026)
 
-A 6-page LinkedIn carousel (1080x1350) that tests one question with public U.S. Energy Information Administration (EIA) and DOE / LBNL data: are data centers making electricity more expensive? The cover states the hypothesis, pages 2 to 5 are one step of evidence each (data centers' scale, U.S. commercial demand, where the growth went, prices vs demand by state), and the last page gives the verdict, with what the data can't tell and what would settle it.
+A 6-page LinkedIn carousel (1080x1350) built from public U.S. Energy Information Administration (EIA) and DOE / LBNL data. Its finding: the 10 states that added the most commercial electricity sales from 2019 to 2025 all saw smaller average price increases than the U.S. The cover gives that finding with Virginia (sales +60%, price +22%, U.S. +25%); the pages after it show the evidence (data centers' scale, U.S. commercial demand, where the growth went, prices vs demand by state, the 10 states), with one caveat.
 
 - Carousel: [output/energy_data_centers_carousel.pdf](output/energy_data_centers_carousel.pdf)
 - Pages as images: [output/pages/](output/pages/)
 - Post text and sources: [linkedin_post.md](linkedin_post.md)
 
-![Page 1: Are data centers making electricity more expensive?](output/pages/page_1.png)
+![Page 1: Where demand grew most, prices rose less](output/pages/page_1.png)
 
 ## Rebuild
 
@@ -22,7 +22,7 @@ Run from this folder. The Inter font is used if installed.
 - 12 months to Sep 2026 (preliminary): commercial 1,549 TWh vs residential 1,544 TWh, a gap of about 5 TWh (0.3%). Jan-Sep 2026 commercial +4.0% vs Jan-Sep 2025.
 - Texas +32.7 TWh and Virginia +32.6 TWh, 45.9% of the net U.S. increase. Top 10 states: 91.2%. 18 states and DC declined.
 - Virginia commercial sales +60.5% (2019-2025). EIA: growth "largely driven by data centers".
-- Across 50 states + DC, % change in commercial sales vs % change in average commercial price, 2019-2025: r = -0.60. U.S. average commercial price +25.2% (nominal).
+- Across 50 states + DC, % change in commercial sales vs % change in average commercial price, 2019-2025: r = -0.60. U.S. average commercial price +25.2% (nominal). All 10 states with the largest increases in commercial sales (in TWh) had smaller commercial price increases than the U.S.
 
 ## Data sources
 | File | Source | Units | Period |
@@ -53,9 +53,9 @@ Text sources:
 - [x] Declines: 18 states and DC (not 19 states). Fixed on page 4, README and post.
 - [x] Commercial vs residential, 12 months to Sep 2026: 1,549.3 vs 1,544.4 TWh, gap 4.9 TWh (0.3%), preliminary. Shown on page 3.
 - [x] "Commercial sector" used instead of "businesses".
-- [x] Data center attribution stated for Virginia only (EIA, May 5, 2026). The verdict page lists what the data do and don't show.
+- [x] Data center attribution stated for Virginia only (EIA, May 5, 2026). The last page's caveat says these data can't isolate data centers.
 - [x] Only the DOE / LBNL 2028 projection kept (page 2); EIA's 2050 servers figure removed because it measures a different thing.
-- [x] Price page (5) shows the evidence; the verdict (6) states the correlation (r = -0.60) and says it doesn't show effects on home bills.
+- [x] Price page (5) states that all 10 states with the largest increases in commercial sales (in TWh) had smaller commercial price increases than the U.S. (+25.2%); the cover states the finding with Virginia, and page 6 shows the 10 states against U.S. +25%, with one caveat: these data can't isolate data centers and don't cover home bills.
 - [x] Old pages 2 and 3 (bars and waffle) merged into page 4.
-- [x] Narrative restructured as a test (Dec 16, 2026): cover poses the hypothesis, pages 2-5 are one step each, and the conclusion appears only on the last page (6).
+- [x] Narrative restructured as a test (Dec 16, 2026): cover poses the question, pages 2-5 are one step each, and the conclusion comes on the last page (6), with no lines announcing the structure. Cover question changed (Dec 16) from "are data centers making electricity more expensive?", which these data can't answer, to "did electricity get pricier where demand grew most?". Then (Dec 16) the finding moved to the cover, with the pages after it as evidence.
 - [ ] Massachusetts 2020: a review reported a 1 GWh difference vs EIA's state series. Not rechecked; it doesn't change any figure shown.

@@ -1,13 +1,17 @@
 # Post (English)
 
-Are data centers making electricity more expensive? The idea makes sense: data centers add a lot of new demand, and more demand should push prices up. I tested it in four steps with public EIA and DOE data.
+The 10 U.S. states that added the most commercial electricity sales from 2019 to 2025 all saw smaller average price increases than the country as a whole.
 
-1. Are data centers big enough to matter? Yes. DOE/LBNL estimates they used 4.4% of U.S. electricity in 2023, three times their 2014 use, and could reach 6.7% to 12% by 2028.
-2. Is demand actually rising? Yes. Commercial electricity sales, which include many data centers, were flat from 2016 to 2019 and grew 10.5% by 2025. In the 12 months to September 2026 they edged past homes by about 5 TWh, on preliminary data.
-3. Is the growth where data centers are? Partly. Texas and Virginia added 46% of the national increase, and ten states 91%. EIA attributes Virginia's growth largely to data centers. For other states, the sales data don't say.
-4. Did prices rise faster where demand grew most? No. Those states saw smaller increases in the average commercial price (r = -0.60). Virginia's rose 22%, below the U.S. 25%.
+Virginia, where EIA ties much of the growth to data centers, shows it best: commercial sales up 60%, average commercial price up 22%, against 25% nationally.
 
-The verdict: on average, the data don't support the simple version. But they can't tell us about home bills, what caused the price changes, or what comes next, since most projected data center growth is after 2025. Settling it would take data center load reported by utility, home rates over the same years, and rate cases that show who pays for new plants and lines.
+That cuts against a common belief: more demand, higher prices. What the public EIA and DOE data show:
+
+1. The new load is real. DOE/LBNL estimates data centers used 4.4% of U.S. electricity in 2023, three times their 2014 use, and could reach 6.7% to 12% by 2028.
+2. Demand is rising. Commercial electricity sales, which include many data centers, were flat from 2016 to 2019 and grew 10.5% by 2025. In the 12 months to September 2026 they edged past homes by about 5 TWh, on preliminary data.
+3. The growth is concentrated. Texas and Virginia added 46% of the national increase, and ten states 91%.
+4. Prices didn't follow. Across 50 states and DC, faster growth in commercial sales went with smaller average price increases (r = -0.60).
+
+One caveat: these data can't isolate data centers, they cover commercial prices rather than home bills, and most projected data center growth comes after 2025.
 
 This is the second post in my series on U.S. public data. Sources and method in the first comment. What would you look at next?
 
