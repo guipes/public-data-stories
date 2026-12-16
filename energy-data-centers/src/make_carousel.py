@@ -90,6 +90,9 @@ N_DECL = int((st.d_gwh < 0).sum())
 N_DECL_STATES = int(((st.d_gwh < 0) & (st.index != "District of Columbia")).sum())
 assert st.loc["District of Columbia", "d_gwh"] < 0
 TXVA = top.share_of_us_growth.head(2).sum()
+VA_S = st.loc["Virginia", "d_pct"]
+VA_P = st.loc["Virginia", "p_pct"]
+assert (top.head(10).p_pct < US_P_PCT).all(), "a top-10 state's price rose faster than the U.S."
 
 print(f"US commercial 2019->2025: +{US_D/1000:.1f} TWh ({US_PCT:.1f}%)")
 print(f"TX+VA share {TXVA:.1f}%, top5 {TOP5:.1f}%, top10 {TOP10:.1f}%, declining {N_DECL_STATES} states + DC")
@@ -159,36 +162,36 @@ def fmt_k(v):
 
 pages = []
 
-# ---------------------------------------------------------------- 1. cover: the hypothesis
+# ---------------------------------------------------------------- 1. cover: the finding
 fig = plt.figure(figsize=(W / DPI, H / DPI), dpi=DPI, facecolor=BG)
 ax = fig.add_axes([0, 0, 1, 1])
 ax.set_xlim(0, W)
 ax.set_ylim(H, 0)
 ax.axis("off")
 fig.canvas.draw()
-text(ax, L, 78, "TESTING A COMMON BELIEF", 17, GREEN, "bold")
+text(ax, L, 78, "U.S. ELECTRICITY, 2019-2025", 17, GREEN, "bold")
 text(ax, W - L, 78, f"1/{N_PAGES}", 17, LIGHT, "bold", ha="right")
-y = 230
-for parts in [[("Are data centers", INK)], [("making electricity", INK)], [("more expensive?", GREEN)]]:
-    rich(ax, fig, L, y, parts, 72)
-    y += 88
-text(ax, L, y + 2, "The idea: data centers add a lot of new demand, and more\n"
-     "demand pushes prices up. I tested it in four steps with\npublic EIA and DOE data.",
+y = 228
+for parts in [[("Where demand", INK)], [("grew most, prices", INK)], [("rose less", GREEN)]]:
+    rich(ax, fig, L, y, parts, 70)
+    y += 86
+text(ax, L, y + 4, "All 10 states that added the most commercial electricity\n"
+     "sales saw smaller average price increases than the U.S.",
      23, "#3a3a3c", va="top", linespacing=1.4)
-text(ax, L, 700, "THE TEST", 17, GREEN, "bold")
-ax.add_patch(Rectangle((L, 722), W - 2 * L, 2, color=GREEN, lw=0))
-steps = ["Are data centers big enough to matter?",
-         "Is electricity demand actually rising?",
-         "Is the growth where data centers are?",
-         "Did prices rise faster there?"]
-y = 800
-for i, sname in enumerate(steps, 1):
-    ax.add_patch(FancyBboxPatch((L, y - 30), 50, 50, boxstyle="round,pad=0,rounding_size=25", color=GREEN, lw=0))
-    text(ax, L + 25, y - 4, str(i), 22, "white", "bold", ha="center", va="center")
-    text(ax, L + 78, y - 4, sname, 25, INK, "bold", va="center")
-    y += 92
+yb = 760
+text(ax, L, yb, "VIRGINIA, WHERE EIA TIES THE GROWTH LARGELY TO DATA CENTERS", 16, GREEN, "bold")
+ax.add_patch(Rectangle((L, yb + 20), W - 2 * L, 2, color=GREEN, lw=0))
+cw = (W - 2 * L) / 3
+stats = [(f"{VA_S:+.0f}%", "commercial sales", GREEN), (f"{VA_P:+.0f}%", "average price", INK),
+         (f"{US_P_PCT:+.0f}%", "U.S. average price", GRAY)]
+for i, (v, lab, col) in enumerate(stats):
+    x = L + i * cw
+    text(ax, x, yb + 150, v, 66, col, "bold")
+    text(ax, x, yb + 184, lab, 21, "#3a3a3c", va="top")
 ax.add_patch(Rectangle((L, 1178), W - 2 * L, 1.5, color=GRID, lw=0))
-text(ax, L, 1196, "One step per page. The verdict is on the last page.", 15.5, GRAY, va="top")
+text(ax, L, 1196, "Commercial retail sales and average commercial price, 2019 to 2025.\n"
+     "Data: U.S. Energy Information Administration (EIA); DOE / Lawrence Berkeley National Lab.",
+     15.5, GRAY, va="top", linespacing=1.4)
 text(ax, L, 1318, CREDIT, 15.5, INK, "bold")
 text(ax, W - L, 1318, "swipe →", 15.5, GREEN, "bold", ha="right")
 pages.append(fig)
@@ -204,7 +207,7 @@ fig, ax = page(
     "Source: U.S. DOE / Lawrence Berkeley National Laboratory, 2024 United States Data Center Energy\n"
     "Usage Report, and DOE news release of Dec 20, 2024. Shares are of total U.S. electricity\n"
     "consumption. The 2028 range spans the report's scenarios.",
-    kicker="STEP 1 OF 4 · ARE DATA CENTERS BIG ENOUGH TO MATTER?",
+    kicker="THE NEW LOAD",
 )
 x0p, x1p, xmax = L + 10, W - L - 10, 15
 sx = lambda v: x0p + (x1p - x0p) * v / xmax
@@ -238,7 +241,6 @@ a.set_yticks([])
 a.set_ylim(0, 690)
 a.set_xlim(-0.6, 2.6)
 a.axhline(0, color=INK, lw=1.2)
-for_the_test(ax, fig, "holds. Data centers are big enough to move U.S. demand.")
 pages.append(fig)
 
 # ---------------------------------------------------------------- 3. step 2: demand is rising
@@ -252,7 +254,7 @@ fig, ax = page(
     "Source: U.S. Energy Information Administration (EIA), Electric Power Monthly, Table 5.1,\n"
     "retail sales by sector, annual 2016-2025 and monthly through September 2026 (2026 data are\n"
     "preliminary). Commercial includes offices, stores, schools, hospitals and many data centers.",
-    kicker="STEP 2 OF 4 · IS ELECTRICITY DEMAND ACTUALLY RISING?",
+    kicker="DEMAND",
 )
 a = inset(fig, L + 70, 450, W - 2 * L - 250, 560)
 yrs = list(range(2016, 2026))
@@ -279,7 +281,6 @@ a.text(xr + 0.25, r12.commercial / 1000 + 6, f"{r12.commercial/1000:,.0f}", colo
 a.text(xr + 0.25, r12.residential / 1000 - 8, f"{r12.residential/1000:,.0f}", color=GRAY, fontsize=19,
        fontweight="bold", va="top", clip_on=False)
 a.text(xr, 1485, "12 months\nto Sep\n2026", color=INK, fontsize=15.5, ha="center", va="top")
-for_the_test(ax, fig, "holds. Demand is rising, in the sector with many data centers.")
 pages.append(fig)
 
 # ---------------------------------------------------------------- 4. step 3: where the growth went
@@ -293,7 +294,7 @@ fig, ax = page(
     "Sources: U.S. EIA, Electricity Data Browser, retail sales of electricity, commercial sector,\n"
     "annual 2019 and 2025 (million kWh), change in TWh with percent change in parentheses;\n"
     "EIA, Today in Energy, May 5, 2026 (Virginia). The data center attribution covers Virginia only.",
-    kicker="STEP 3 OF 4 · IS THE GROWTH WHERE DATA CENTERS ARE?",
+    kicker="WHERE IT GREW",
 )
 gain = top.head(10)
 loss = st.sort_values("d_gwh").head(5).sort_values("d_gwh", ascending=False)
@@ -319,23 +320,23 @@ a.set_yticks([])
 a.text(-4.3, 10, "Largest declines", ha="right", va="center", fontsize=15, color=BROWN, fontweight="bold")
 a.text(23, 4.5, "Virginia: EIA says its growth\nis largely driven by data centers", fontsize=15.5,
        color=GREEN, fontweight="bold", va="center", linespacing=1.35, clip_on=False)
-for_the_test(ax, fig, "consistent, not proof. Only the Virginia link is documented.")
 pages.append(fig)
 
 # ---------------------------------------------------------------- 5. step 4: prices
 fig, ax = page(
     5,
-    [[("Did prices rise faster where", INK)],
-     [("demand grew the most?", INK)]],
-    "If more demand pushed prices up, the fastest-growing states\n"
-    "(green) would sit above the U.S. price line. Each dot is a state:\n"
-    "change in sales and in average commercial price, 2019 to 2025.",
+    [[("Prices rose ", INK), ("less", GREEN), (" where", INK)],
+     [("demand grew the most", INK)]],
+    "Each dot is a state: % change in commercial sales and in average\n"
+    "commercial price, 2019 to 2025. Green: the 10 states that added\n"
+    f"the most TWh. Across 50 states and DC, r = {R:.2f}.",
     "Source: U.S. EIA, Electricity Data Browser, commercial retail sales and average retail price,\n"
     "annual 2019 and 2025. Average price = revenue / sales, nominal cents per kWh. 50 states + DC.",
-    kicker="STEP 4 OF 4 · THE KEY CHECK",
+    kicker="PRICES",
 )
 a = inset(fig, L + 80, 440, W - 2 * L - 100, 560)
 is_top = st.index.isin(top.head(10).index)
+assert (st.p_pct[is_top] < US_P_PCT).all(), "a top-10 state's price rose faster than the U.S."
 a.axhline(US_P_PCT, color=LIGHT, lw=1.5, ls=(0, (4, 4)))
 a.axvline(US_PCT, color=LIGHT, lw=1.5, ls=(0, (4, 4)))
 a.scatter(st.d_pct[~is_top], st.p_pct[~is_top], s=110, color="#c7c7cc", edgecolor="white", lw=1, zorder=3)
@@ -360,52 +361,46 @@ a.set_xlabel("Change in commercial sales, 2019-2025", fontsize=17, color=GRAY, l
 a.set_ylabel("Change in average commercial price", fontsize=17, color=GRAY, labelpad=8)
 a.text(-24, US_P_PCT + 1.5, f"U.S. price {US_P_PCT:+.0f}%", fontsize=15, color=GRAY, va="bottom")
 a.text(US_PCT + 1, 72, f"U.S. sales {US_PCT:+.1f}%", fontsize=15, color=GRAY, va="top")
-a.text(88, 62, "Green: the 10 states\nwith the most growth", fontsize=15, color=GREEN, ha="right", va="top")
-for_the_test(ax, fig, "this is the key check. The verdict is on the next page.")
+a.text(88, 62, "Green: the 10 states\nthat added the most TWh", fontsize=15, color=GREEN, ha="right", va="top")
 pages.append(fig)
 
 # ---------------------------------------------------------------- 6. verdict
-VA_P = (price.loc["Virginia", "y2025"] / price.loc["Virginia", "y2019"] - 1) * 100
-print(f"Virginia commercial price 2019->2025: {VA_P:+.1f}%")
+print(f"Virginia 2019->2025: sales {VA_S:+.1f}%, commercial price {VA_P:+.1f}%")
 fig, ax = page(
     6,
-    [[("Are data centers making", INK)],
-     [("electricity more expensive?", INK)]],
-    "",
-    "Caveats: prices are nominal averages (revenue / sales). Utilities classify large customers as\n"
-    "commercial or industrial differently. 2026 figures are preliminary.\n"
-    "Data: U.S. EIA; DOE / LBNL. Links to the data in the first comment.",
-    kicker="THE VERDICT",
+    [[("The 10 biggest gainers all", INK)],
+     [("rose ", INK), ("less", GREEN), (" than the U.S.", INK)]],
+    "Change in average commercial price, 2019 to 2025, for the 10 states\n"
+    "that added the most commercial electricity sales (in TWh).",
+    "Source: U.S. EIA, Electricity Data Browser, commercial sales and average retail price, 2019 and\n"
+    "2025. Prices are nominal averages (revenue / sales). Utilities classify large customers as\n"
+    "commercial or industrial differently. Links to the data in the first comment.",
+    kicker="THE TEN STATES",
 )
-text(ax, L, 300, "Not on average, in this data.", 31, GREEN, "bold")
-text(ax, L, 322, "Data centers are a big, growing load, and demand is rising.\n"
-     "But where commercial demand grew fastest, average prices rose\n"
-     f"less, not more (r = {R:.2f}, 50 states and DC). Virginia's average\n"
-     f"commercial price rose {VA_P:.0f}%, below the U.S. {US_P_PCT:.0f}%.",
-     20, "#3a3a3c", va="top", linespacing=1.35)
-y = 545
-text(ax, L, y, "WHAT THE DATA CAN'T TELL", 17, BROWN, "bold")
-ax.add_patch(Rectangle((L, y + 20), W - 2 * L, 2, color=BROWN, lw=0))
-y += 66
-cant = [("Home bills.", "These are commercial average prices, not home rates or bills."),
-        ("The cause.", "Fuel costs, regulation and fixed costs spread over more sales move prices too."),
-        ("Data centers beyond Virginia.", "Sales data don't separate them, and EIA's link covers Virginia only."),
-        ("What comes next.", "Most of the projected data center growth comes after 2025.")]
-for h, b in cant:
-    ax.add_patch(Rectangle((L, y - 20), 6, 58, color=BROWN, lw=0, alpha=0.35))
-    text(ax, L + 24, y, h, 19.5, INK, "bold")
-    text(ax, L + 24, y + 32, b, 17, "#3a3a3c")
-    y += 76
-y += 22
-text(ax, L, y, "WHAT WOULD SETTLE IT", 17, GREEN, "bold")
-ax.add_patch(Rectangle((L, y + 20), W - 2 * L, 2, color=GREEN, lw=0))
-y += 64
-for item in ["Data center load, reported separately by utility and state",
-             "Home rates and bills by state over the same years",
-             "Who pays for new power plants and lines, from utility rate cases"]:
-    ax.add_patch(Rectangle((L, y - 20), 6, 26, color=GREEN, lw=0, alpha=0.35))
-    text(ax, L + 24, y, item, 19.5, INK, "bold")
-    y += 50
+g = top.head(10)
+a = inset(fig, L + 210, 420, W - 2 * L - 300, 600)
+for i, r in enumerate(g.itertuples()):
+    v = r.p_pct
+    a.barh(i, v, color=GREEN if r.Index == "Virginia" else GREEN2, height=0.66)
+    inside = v >= 8
+    a.text(v - 0.8 if inside else max(v, 0) + 0.8, i, f"{v:+.0f}%", va="center",
+           ha="right" if inside else "left", fontsize=16.5, color="white" if inside else INK,
+           fontweight="bold")
+    a.text(-21, i, r.Index, va="center", ha="right", fontsize=18, color=INK,
+           fontweight="bold" if r.Index == "Virginia" else "normal")
+a.axvline(0, color=INK, lw=1.2)
+a.axvline(US_P_PCT, color=BROWN, lw=2, ls=(0, (4, 3)))
+a.text(US_P_PCT + 0.8, -0.95, f"U.S. {US_P_PCT:+.0f}%", fontsize=16, color=BROWN, fontweight="bold",
+       va="center", ha="left")
+a.set_ylim(9.5, -1.4)
+a.set_xlim(-21, 34)
+a.set_xticks([])
+a.set_yticks([])
+ax.add_patch(FancyBboxPatch((L, 1074), W - 2 * L, 84, boxstyle="round,pad=0,rounding_size=12",
+                            color="#f6efe7", lw=0))
+text(ax, L + 20, 1088, "One caveat: these data can't isolate data centers, and they cover\n"
+     "commercial prices, not home bills. Most projected data center growth is after 2025.",
+     16.5, INK, va="top", linespacing=1.35)
 pages.append(fig)
 
 # ---------------------------------------------------------------- save
