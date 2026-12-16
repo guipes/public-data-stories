@@ -10,7 +10,7 @@ Every story keeps its data, code and outputs together, with sources, method and 
 
 ## Electricity demand, data centers and prices
 
-Where demand grew most, prices rose less: the 10 states that added the most commercial electricity sales
+Where electricity demand grew most, prices rose less: the 10 states that added the most commercial electricity sales
 from 2019 to 2025 all had price changes below the U.S. benchmark. Built from public EIA and
 DOE / LBNL data; these data can't isolate the effect of data centers.
 
