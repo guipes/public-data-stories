@@ -10,8 +10,9 @@ Every story keeps its data, code and outputs together, with sources, method and 
 
 ## Electricity demand, data centers and prices
 
-Are data centers making electricity more expensive? The carousel tests that common belief in four steps with
-public EIA and DOE / LBNL data, and gives the verdict, with its limits, on the last page.
+Where demand grew most, prices rose less: the 10 states that added the most commercial electricity sales
+from 2019 to 2025 all saw smaller average price increases than the U.S. Built from public EIA and
+DOE / LBNL data; these data can't isolate the effect of data centers.
 
 ![Page 1 of the carousel](energy-data-centers/output/pages/page_1.png)
 
