@@ -1,6 +1,6 @@
 # Post (English)
 
-The 10 U.S. states that added the most commercial electricity sales from 2019 to 2025 all saw smaller average price increases than the country as a whole.
+The 10 U.S. states that added the most commercial electricity sales from 2019 to 2025 all had price changes below the U.S. benchmark.
 
 Virginia, where EIA ties much of the growth to data centers, shows it best: commercial sales up 60%, average commercial price up 22%, against 25% nationally.
 
