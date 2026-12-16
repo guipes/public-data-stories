@@ -1,0 +1,4 @@
+pandas>=2.1
+numpy>=1.26
+matplotlib>=3.8
+# Font: Inter (https://rsms.me/inter/). Matplotlib falls back to a default font if it is missing.
